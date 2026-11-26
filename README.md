@@ -1,4 +1,4 @@
-# 新手村
+# 黄海
 
 [![GitHub](https://img.shields.io/badge/GitHub-evanor05-181717?logo=github)](https://github.com/evanor05)
 
@@ -177,4 +177,4 @@ toc: true
 ## 许可
 
 - 站点代码与主题改造：MIT，见 `LICENSE.txt`（主题版权归 ngzhio）。
-- 文章内容：© David Lee，未经许可请勿转载。
+- 文章内容：© 本站作者，未经许可请勿转载。

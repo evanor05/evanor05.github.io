@@ -49,6 +49,16 @@
           }
         });
       }
+
+      document.querySelectorAll(".email-link").forEach(function(link) {
+        try {
+          const address = atob(link.dataset.local) + "@" + atob(link.dataset.domain);
+          link.href = "mailto:" + address;
+          link.setAttribute("aria-label", "发送邮件");
+        } catch (error) {
+          link.href = "#";
+        }
+      });
     });
   </script>
   <button class="site-sidebar-button" type="button" aria-controls="site-sidebar" aria-expanded="false" aria-label="打开侧边栏">

@@ -15,7 +15,7 @@ permalink: /about/
 - **学校**：无锡学院
 - **专业**：轨道交通与信号控制
 - **GitHub**：[evanor05](https://github.com/evanor05)
-- **Email**：[daweili05@outlook.com](mailto:daweili05@outlook.com)
+- **Email**：{% include email-link.html %}
 
 ## 学习方向
 

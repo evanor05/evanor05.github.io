@@ -9,8 +9,8 @@
       {% else %}
         {% assign year_string = year_from | append: '&nbsp;' | append: '-' | append: '&nbsp;' | append: year_to %}
       {% endif %}
-      {% if site.author %}
-      <p>© {{ year_string }} {{ site.author }}. 保留所有权利。</p>
+      {% if site.title %}
+      <p>© {{ year_string }} {{ site.title | escape }}. 保留所有权利。</p>
       {% endif %}
     </div>
     <p>由 Jekyll 生成 · <a href="{{ '/feed.xml' | relative_url }}">RSS 订阅</a></p>

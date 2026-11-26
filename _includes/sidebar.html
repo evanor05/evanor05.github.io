@@ -5,24 +5,16 @@
     {%- else -%}
       {%- assign avatar = site.avatar | relative_url -%}
     {%- endif -%}
-    <img src="{{ avatar }}" class="author-avatar u-photo align-center" alt="{{ site.author | escape }}" width="240" height="240" decoding="async">
+    <img src="{{ avatar }}" class="author-avatar u-photo align-center" alt="{{ site.title | escape }}" width="240" height="240" decoding="async">
   </div>
 {%- endif %}
 
 <div class="sidebar-section">
   <ul class="contact-list">
-    {% if site.author -%}
-      <li>
-        <i class="sidebar-icon fas fa-at" aria-hidden="true"></i>
-        <span class="contact-info p-name">{{ site.author | escape }}</span>
-      </li>
-    {%- endif %}
-    {% if site.email -%}
-      <li>
-        <i class="sidebar-icon fas fa-envelope" aria-hidden="true"></i>
-        <a class="contact-info u-email" href="mailto:{{ site.email }}">{{ site.email }}</a>
-      </li>
-    {%- endif %}
+    <li>
+      <i class="sidebar-icon fas fa-envelope" aria-hidden="true"></i>
+      {% include email-link.html %}
+    </li>
     {% if site.location -%}
       <li>
         <i class="sidebar-icon fas fa-location-arrow" aria-hidden="true"></i>

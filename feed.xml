@@ -12,10 +12,7 @@ sitemap: false
   <updated>{{ site.time | date_to_xmlschema }}</updated>
   <id>{{ '/' | absolute_url }}</id>
   <author>
-    <name>{{ site.author | xml_escape }}</name>
-    {%- if site.email %}
-    <email>{{ site.email | xml_escape }}</email>
-    {%- endif %}
+    <name>{{ site.title | xml_escape }}</name>
   </author>
   <generator>Jekyll</generator>
   {%- for post in site.posts limit: 20 %}
