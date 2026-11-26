@@ -47,18 +47,15 @@ date_format: "%Y-%m-%d"
 # 构建时排除的文件（保持默认即可）
 exclude:
   - scripts/
+  - vendor/
+  - node_modules/
   - Gemfile
   - Gemfile.lock
-  - .build/
   - README.md
   - DEPLOY.md
   - LICENSE.txt
   - push.bat
   - vercel.json
-  - IMG_4950.png
-  - screenshot.png
-  - screenshot-sunrise.png
-  - screenshot-midnight.png
 
 # SEO 设置
 # =========================
