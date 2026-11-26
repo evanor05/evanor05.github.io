@@ -38,7 +38,11 @@
       {% for social in site.data.social -%}
         <li>
           <a class="social-icon" href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.title | escape }}">
-            <i class="{{ social.icon | default: 'fas fa-link' }} fa-2x" title="{{ social.title | escape }}" aria-hidden="true"></i>
+            {%- if social.icon == 'fab fa-github' -%}
+              {% include icon-github.html %}
+            {%- else -%}
+              <i class="{{ social.icon | default: 'fas fa-link' }} fa-2x" title="{{ social.title | escape }}" aria-hidden="true"></i>
+            {%- endif -%}
           </a>
         </li>
       {%- endfor %}

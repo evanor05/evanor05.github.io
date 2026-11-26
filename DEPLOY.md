@@ -2,7 +2,9 @@
 
 这个博客是 Jekyll 静态站点，源码保存在 GitHub 仓库中。
 
-Ruby 版本以仓库根目录的 `.ruby-version` 为准，当前为 Ruby `3.1`。
+Ruby 版本以仓库根目录的 `.ruby-version` 为准，当前为 Ruby `3.3`。
+
+`Gemfile.lock` 里的 `public_suffix` 7.x 要求 Ruby >= 3.2，所以本地和 CI 都要用 3.3，不要再用 3.1。
 
 ## GitHub Pages
 

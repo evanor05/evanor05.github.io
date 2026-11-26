@@ -32,10 +32,10 @@
   font-weight: 700;
 }
 
-.fa-github::before {
-  content: "GH";
-  font-size: 0.75em;
-  font-weight: 700;
+.icon-github {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
 }
 
 .fa-folder::before {
@@ -54,8 +54,14 @@
   content: "\2192";
 }
 
-.fa-user::before {
-  content: "\25EF";
+.site-sidebar-button svg {
+  display: block;
+}
+
+.social-icon .icon-github {
+  width: 1.6em;
+  height: 1.6em;
+  vertical-align: middle;
 }
 
 .skip-link {

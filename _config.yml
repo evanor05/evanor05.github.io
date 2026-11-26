@@ -62,11 +62,23 @@ exclude:
 
 # SEO 设置
 # =========================
-twitter:
-  username:  # 这里留空，除非你有Twitter账号，可以填在冒号后面
-  card: summary
+# 没有 Twitter 账号时整块留空：jekyll-seo-tag 只要发现 site.twitter 就会生成
+# twitter:site="@" 这类无效标签，卡片类型会按是否有分享图自动选择。
 
 logo: /assets/images/avatar-240.png
+
+# 全站默认分享图（jekyll-seo-tag 只读取页面级 image，所以用 defaults 注入）
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      image: /assets/images/og-cover.png
+  - scope:
+      path: ""
+      type: pages
+    values:
+      image: /assets/images/og-cover.png
 
 social:
   name: 新手村

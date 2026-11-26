@@ -2,17 +2,20 @@
  * Site container
  */
 .site-container {
-  height: 100vh;
-  width: 100vw;
+  min-height: 100vh;
+  width: 100%;
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-rows: $base-font-size * 3 + 6px 1fr;
+  grid-template-rows: auto 1fr;
 }
 
 /**
  * Site header
  */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   border-top: 5px solid;
   border-bottom: 1px solid;
   min-height: $base-font-size * 3;
@@ -25,7 +28,8 @@
 
 .site-sidebar-button {
   position: absolute;
-  top: 3px;
+  top: 50%;
+  transform: translateY(-50%);
   left: $spacing-unit / 2;
 
   img {
@@ -182,7 +186,8 @@
 .site-body {
   display: grid;
   grid-template-columns: calc(#{$content-width} * 0.24) 1fr;
-  overflow: hidden;
+  align-items: start;
+  overflow: visible;
 
   @include media-query($on-medium) {
     grid-template-columns: calc(#{$content-width} * 0.18) 1fr;
@@ -197,8 +202,11 @@
  * Site sidebar
  */
 .site-sidebar {
+  position: sticky;
+  top: $base-font-size * 3 + 6px;
+  max-height: calc(100vh - #{$base-font-size * 3 + 6px});
+  overflow-y: auto;
   padding: $spacing-unit;
-  border-right: 1px solid;
   @include relative-font-size(0.8);
 
   @include media-query($on-medium) {
@@ -207,8 +215,10 @@
   }
 
   @include media-query($on-small) {
+    position: static;
+    max-height: none;
+    overflow: visible;
     display: none;
-    border-right: none;
     border-bottom: 1px solid;
   }
 
@@ -230,7 +240,7 @@
 }
 
 .sidebar-icon {
-  margin-right: 0.5em;
+  flex: 0 0 auto;
 }
 
 .feed-subscribe {
@@ -244,9 +254,15 @@ ul.contact-list {
   margin-bottom: 0;
 
   li {
-    overflow: hidden; 
-    white-space: nowrap; 
-    text-overflow: ellipsis; 
+    display: flex;
+    align-items: baseline;
+    gap: 0.5em;
+    overflow-wrap: anywhere;
+
+    > a,
+    > span {
+      min-width: 0;
+    }
   }
 }
 
@@ -320,15 +336,13 @@ ul.social-icons {
  * Site main
  */
 .site-main {
-  flex: 1 0 auto;
-  overflow-y: scroll;
-
-  // Hide scrollbar for IE, Edge and Firefox
-  -ms-overflow-style: none;  // IE and Edge
-  scrollbar-width: none;     // Firefox
-
+  align-self: stretch;
   padding-left: $spacing-unit;
   padding-right: $spacing-unit;
+
+  @media screen and (min-width: $on-small) {
+    border-left: 1px solid;
+  }
 
   @include media-query($on-medium) {
     padding-left: $spacing-unit / 2;
@@ -339,11 +353,6 @@ ul.social-icons {
     padding-left: 0;
     padding-right: 0;
   }
-}
-
-// Hide scrollbar for Chrome, Safari and Opera
-.site-main::-webkit-scrollbar {
-  display: none;
 }
 
 /**
@@ -520,6 +529,7 @@ ul.post-categories {
 
   h2, h3, h4, h5, h6 {
     font-family: $headline-font-family;
+    scroll-margin-top: calc(#{$base-font-size * 3 + 6px} + #{$spacing-unit / 2});
   }
 
   h2         { margin-top: $spacing-unit * 2 }

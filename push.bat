@@ -1,15 +1,33 @@
 @echo off
-echo Starting to push...
+setlocal
 
-:: 添加所有文件
-git add .
+if "%~1"=="" (
+  set /p msg=Commit message:
+) else (
+  set "msg=%~1"
+)
 
-:: 提交，并把当前日期时间自动作为 Commit 信息
-git commit -m "Auto update: %date% %time%"
+if "%msg%"=="" (
+  echo Commit message is required.
+  exit /b 1
+)
 
-:: 推送
+echo Running checks...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\check-all.ps1"
+if errorlevel 1 (
+  echo Checks failed. Nothing was committed.
+  exit /b 1
+)
+
+git add -A
+git commit -m "%msg%"
+if errorlevel 1 (
+  echo Nothing to commit.
+  exit /b 1
+)
+
 git push
+if errorlevel 1 exit /b 1
 
-echo.
-echo Done! 
+echo Done.
 pause

@@ -37,7 +37,7 @@ Invoke-Step "Check local markdown links" {
 }
 
 Invoke-Step "Check git whitespace" {
-  git diff --check
+  git diff --check HEAD
 }
 
 if ($Build) {

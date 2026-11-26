@@ -4,7 +4,7 @@ layout: default
 
 <div class="home">
 
-  <p class="home-github"><a href="https://github.com/evanor05" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></p>
+  <p class="home-github"><a href="https://github.com/evanor05" target="_blank" rel="noopener noreferrer">{% include icon-github.html %} GitHub</a></p>
 
   {{ content | markdownify }}
 
@@ -49,7 +49,7 @@ layout: default
       {%- endfor -%}
     </ul>
 
-    {% if site.paginate %}
+    {% if site.paginate and paginator.total_pages > 1 %}
       <nav class="pager" aria-label="分页">
         <ul class="pagination">
         {%- if paginator.previous_page %}

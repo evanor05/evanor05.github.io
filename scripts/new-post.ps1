@@ -59,6 +59,9 @@ $categoryMap = @{
   tool = U "\u5de5\u5177\u4e0e\u73af\u5883"
   env = U "\u5de5\u5177\u4e0e\u73af\u5883"
   environment = U "\u5de5\u5177\u4e0e\u73af\u5883"
+  essay = U "\u8bfb\u4e66\u4e0e\u968f\u7b14"
+  reading = U "\u8bfb\u4e66\u4e0e\u968f\u7b14"
+  life = U "\u8bfb\u4e66\u4e0e\u968f\u7b14"
 }
 
 $categoryKey = $Category.Trim().ToLowerInvariant()

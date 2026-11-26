@@ -7,6 +7,13 @@
         elem.style.display = "block";
         button.setAttribute("aria-expanded", "true");
         button.setAttribute("aria-label", "关闭侧边栏");
+
+        if (window.matchMedia("(max-width: 600px)").matches) {
+          const header = document.querySelector(".site-header");
+          const offset = header ? header.offsetHeight : 0;
+          const top = elem.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
+        }
       } else {
         elem.style.display = "none";
         button.setAttribute("aria-expanded", "false");
@@ -45,7 +52,10 @@
     });
   </script>
   <button class="site-sidebar-button" type="button" aria-controls="site-sidebar" aria-expanded="false" aria-label="打开侧边栏">
-    <i class="far fa-user" aria-hidden="true"></i>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="8" r="4"></circle>
+      <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+    </svg>
   </button>
 
   <a class="site-title" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>

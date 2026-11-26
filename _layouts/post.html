@@ -20,11 +20,9 @@ layout: default
         </time>
       {%- endif -%}
       {%- if page.author -%}
-        • {% for author in page.author %}
-          <span itemprop="author" itemscope itemtype="http://schema.org/Person">
-            <span class="p-author h-card" itemprop="name">{{ author }}</span></span>
-            {%- if forloop.last == false %}, {% endif -%}
-        {% endfor %}
+        • <span itemprop="author" itemscope itemtype="http://schema.org/Person">
+            <span class="p-author h-card" itemprop="name">{{ page.author | join: ", " }}</span>
+          </span>
       {%- endif -%}
     </p>
     {%- if page.description -%}
@@ -71,7 +69,7 @@ layout: default
     <nav class="post-pagination" role="navigation" aria-label="文章导航">
       {% if page.previous %}
         <a class="post-previous" href="{{ page.previous.url | relative_url }}" rel="prev">
-          <h4 class="post-pagination-label">上一篇</h4>
+          <p class="post-pagination-label">上一篇</p>
           <span class="post-pagination-title">
             <i class="fas fa-arrow-left" aria-hidden="true"></i> {{ page.previous.title | markdownify | strip_html }}
           </span>
@@ -80,7 +78,7 @@ layout: default
 
       {% if page.next %}
         <a class="post-next" href="{{ page.next.url | relative_url }}" rel="next">
-          <h4 class="post-pagination-label">下一篇</h4>
+          <p class="post-pagination-label">下一篇</p>
           <span class="post-pagination-title">
             {{ page.next.title | markdownify | strip_html }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </span>
